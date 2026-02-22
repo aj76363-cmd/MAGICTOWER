@@ -1,4 +1,4 @@
-// TowerOFSORCE.cpp : This file contains the 'main' function. Program execution begins and ends there.
+// test123.cpp : This file contains the 'main' function. Program execution begins and ends there.
 //
 
 
@@ -174,7 +174,8 @@ bool battle(Hero& hero) {
     return true;
 }
 char getcoor() {
-    cout << "Move (U[up]/D[down]/L[left]/R[right]): ";
+
+    cout << "Move (U[up]/D[down]/L[left]/R[righ]): ";
 
     string s;
 
@@ -184,15 +185,25 @@ char getcoor() {
     return toupper(s[0]);
 
 }
-vector<string> buildbor() { 
+vector<string> buildbor() {
     int rows, cols;
+    while (true) {
+        cout << "\nNumber Of ROWS:";
+        cin >> rows;
+        if (rows > 3 && rows <= 15)break;
+        else {
+            cout << "\n enter at least 4 or at most 15";
+        }
+    }
+    while (true) {
+        cout << "\nNumber Of COLLUMS: ";
 
-    cout << "\nNumber Of ROWS:";
-    cin >> rows;
-
-    cout << "\nNumber Of COLLUMS: ";
-
-    cin >> cols;
+        cin >> cols;
+        if (cols > 3 && cols <= 15)break;
+        else {
+            cout << "\n enter at least 4 or at most 15";
+        }
+    }
 
     vector<string> board(rows, string(cols, '.'));
 
@@ -205,7 +216,7 @@ vector<string> buildbor() {
 
     cout << "Hero start col: ";
     cin >> hc;
-  
+
 
     board[hr][hc] = '@';
 
@@ -215,30 +226,58 @@ vector<string> buildbor() {
 
     cout << "Goal col: ";
     cin >> gc;
-  
+
 
     board[gr][gc] = 'X';
 
     while (true) {
         int cr, cc;
-
+        int ch;
         int choice;
         cout << "\nEnter wall(1) potion(2) door(3) and key(4) or done (0):";
         cin >> choice;
 
-        toupper(choice);
+        
         if (choice == 1) {
             cout << "\n Enter Row";
             cin >> cr;
             cout << "\nEnter Collum";
             cin >> cc;
             board[cr][cc] = '#';
-        }else if(choice==2){ // placeholder can add more option for strength and health etc
-            cout << "\n Enter Row";
-            cin >> cr;
-            cout << "\nEnter Collum";
-            cin >> cc;
-            board[cr][cc] = 'P';
+        }
+        else if (choice == 2) { // placeholder can add more option for strength and health etc
+            while (true) {
+
+                cout << "\n streangth (1) health(2) or defense(3)\n";
+                cin >> ch;
+                if (ch == 1) {
+                    cout << "\n Enter Row";
+                    cin >> cr;
+                    cout << "\nEnter Collum";
+                    cin >> cc;
+                    board[cr][cc] = 'S';
+                    break;
+                }
+                if (ch == 2) {
+                    cout << "\n Enter Row";
+                    cin >> cr;
+                    cout << "\nEnter Collum";
+                    cin >> cc;
+                    board[cr][cc] = 'H';
+                    break;
+                }
+                else if (ch == 3) {
+                    cout << "\n Enter Row";
+                    cin >> cr;
+                    cout << "\nEnter Collum";
+                    cin >> cc;
+                    board[cr][cc] = 'A';
+                    break;
+                }
+                else {
+                    cout << "\n WRONG";
+                }
+            }
         }
         else if (choice == 3) {
             cout << "\n Enter Row";
@@ -280,16 +319,16 @@ void Play(vector<string> board) {
         char m = getcoor();//get move
         int result = 0;
 
-        if (m == 'U') {//moves up down left and right
+        if (m == 'U'||m=='up'||m=='UP') {//moves up down left and right
             result = move(board, hero, -1, 0);
-        } 
-        else if (m == 'D') {
+        }
+        else if (m == 'D' || m == 'down' || m == 'DOWN') {
             result = move(board, hero, 1, 0);
         }
-        else if (m == 'L') {
+        else if (m == 'L' || m == 'left' || m == 'LEFT') {
             result = move(board, hero, 0, -1);
         }
-        else if (m == 'R') {
+        else if (m == 'R' || m == 'righ' || m == 'RIGH') {
             result = move(board, hero, 0, 1);
         }
         else cout << "\n TRY AGAIN\n";
@@ -321,8 +360,23 @@ void PlayDefault() {
 }
 
 
-int main() {
+void PlayDefault2() {
+    vector<string> board = {
+        "##########",
+        "#@..K....#",
+        "#...##D#E#",
+        "#....H...#",
+        "#...####.#",
+        "#....S.A.#",
+        "#....D..X#",
+        "##########"
+    };
 
+    Play(board);
+}
+
+int main() {
+    int ch;
     while (true) {
         cout << "\nplay the game?";
 
@@ -336,14 +390,18 @@ int main() {
         string choice;
         getline(cin, choice);
 
-        if (choice == "1") {
-            PlayDefault();
+        if (choice == "1"|| choice=="default") {
+            cout << "\n default 1 or 2";
+            cin >> ch;
+            if(ch==1)PlayDefault();
+            if(ch==2)PlayDefault2();
+            
         }
-        else if (choice == "2") {
+        else if (choice == "2"||choice== "build") {
             vector<string> custom = buildbor();
             Play(custom);
         }
-        else if (choice == "3") {
+        else if (choice == "3"||choice=="exit") {
             break;
         }
         else cout << "\nWRONG\n";
@@ -351,7 +409,6 @@ int main() {
 
     return 0;
 }
-
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
 // Debug program: F5 or Debug > Start Debugging menu
